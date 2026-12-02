@@ -1,0 +1,20 @@
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowSnowflakeAssumeRole",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::476474658570:user/w8li2000-s"
+      },
+      "Action": "sts:AssumeRole",
+      "Condition": {
+        "StringEquals": {
+          "sts:ExternalId": "DF62508_SFCRole=4_nWlIHsBboCBJbv0a9lBFZ0cw6pA="
+        }
+      }
+    }
+  ]
+}
+

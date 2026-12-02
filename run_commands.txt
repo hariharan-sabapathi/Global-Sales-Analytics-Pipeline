@@ -1,0 +1,54 @@
+COMMAND CHEAT SHEET  (full explanations: SETUP_GUIDE.md)
+=========================================================
+Run everything from the project folder, in the VS Code terminal
+(Terminal -> New Terminal). Windows commands are shown in [brackets]
+where they differ.
+
+--- one-time setup (your computer) ---
+python -m venv .venv
+source .venv/bin/activate                    [Windows: .venv\Scripts\Activate.ps1]
+pip install -r requirements.txt
+cp .env.example .env                         [Windows: copy .env.example .env]
+python scripts/generate_snowflake_keypair.py (copy the printed public key)
+
+--- one-time setup (Snowflake + AWS, see SETUP_GUIDE.md steps 2-4) ---
+Snowsight worksheet: snowflake/01_setup_account.sql          (ACCOUNTADMIN, paste public key)
+AWS IAM: policy from aws/snowflake-read-policy.json, role snowflake-global-sales-s3-role
+Snowsight worksheet: snowflake/02_storage_integration.sql    (ACCOUNTADMIN, copy DESC INTEGRATION values)
+AWS IAM: role trust policy from aws/snowflake-trust-policy.json
+Snowsight worksheet: snowflake/03_stage_formats_tables.sql   (GLOBAL_SALES_ROLE)
+
+--- one-time: reference data, then upload to S3 ---
+python scripts/fetch_fx_rates.py
+upload data/india, data/usa, data/uk   -> s3://<BUCKET_NAME>/data/
+upload data/reference/*.csv            -> s3://<BUCKET_NAME>/reference/
+
+--- every session ---
+source .venv/bin/activate                    [Windows: .venv\Scripts\Activate.ps1]
+
+--- test the Snowflake login ---
+python utils/session.py
+
+--- run the pipeline (all 4 steps, stops on the first failure) ---
+python run_pipeline.py
+echo $?                                      [Windows: echo $LASTEXITCODE]   0 = success, 1 = failed
+
+--- run single steps (always checks before curated) ---
+python snowpark/raw_load.py
+python snowpark/transformed_load.py
+python snowpark/run_checks.py
+python snowpark/curated_load.py
+
+--- validation queries (Snowsight worksheet, read-only) ---
+snowflake/04_validation_queries.sql
+LIST @GLOBAL_SALES_DB.STAGING.SALES_STAGE;
+LIST @GLOBAL_SALES_DB.STAGING.REFERENCE_STAGE;
+SELECT * FROM GLOBAL_SALES_DB.RAW.LOAD_AUDIT ORDER BY LOADED_AT DESC;
+
+--- code quality ---
+ruff check .
+
+--- rotate the Snowflake key ---
+delete keys/rsa_key.p8 and keys/rsa_key.pub
+python scripts/generate_snowflake_keypair.py
+Snowsight: ALTER USER GLOBAL_SALES_SVC SET RSA_PUBLIC_KEY='<new public key>';

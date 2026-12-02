@@ -1,0 +1,42 @@
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadSalesAndReferenceObjects",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": [
+        "arn:aws:s3:::hari-global-sales-pipeline/data/*",
+        "arn:aws:s3:::hari-global-sales-pipeline/reference/*"
+      ]
+    },
+    {
+      "Sid": "ListSalesAndReferencePrefixes",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::hari-global-sales-pipeline",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "data",
+            "data/",
+            "data/*",
+            "reference",
+            "reference/",
+            "reference/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "GetBucketLocation",
+      "Effect": "Allow",
+      "Action": "s3:GetBucketLocation",
+      "Resource": "arn:aws:s3:::hari-global-sales-pipeline"
+    }
+  ]
+}

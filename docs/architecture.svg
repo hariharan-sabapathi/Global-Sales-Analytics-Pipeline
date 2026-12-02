@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 900" width="2000" height="900">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&amp;display=swap');
+    text { font-family: Quicksand, Inter, Arial, sans-serif; fill: #111; }
+    .title { font-size: 42px; font-weight: 600; }
+    .section { font-size: 30px; font-weight: 500; }
+    .name { font-size: 26px; font-weight: 600; }
+    .small { font-size: 15px; fill: #444; }
+    .mono { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size: 15px; fill: #333; }
+    .box { fill: #fff; stroke: #111; stroke-width: 2.5; }
+    .frame { fill: none; stroke: #111; stroke-width: 2.5; }
+    .arrow { stroke: #333; stroke-width: 2.2; fill: none; marker-end: url(#arrowhead); }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#333"/>
+    </marker>
+    <linearGradient id="s3green" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1B660F"/><stop offset="1" stop-color="#6CAE3E"/>
+    </linearGradient>
+
+    <!-- database stack -->
+    <symbol id="db" viewBox="0 0 120 120">
+      <g>
+        <rect x="10" y="78" width="100" height="28" fill="#1F3A68"/><ellipse cx="60" cy="78" rx="50" ry="10" fill="#2B4C86"/>
+        <line x1="42" y1="94" x2="78" y2="94" stroke="#6EC1FF" stroke-width="3" stroke-dasharray="7 5"/>
+        <rect x="10" y="48" width="100" height="28" fill="#1F3A68"/><ellipse cx="60" cy="48" rx="50" ry="10" fill="#2B4C86"/>
+        <line x1="42" y1="64" x2="78" y2="64" stroke="#6EC1FF" stroke-width="3" stroke-dasharray="7 5"/>
+        <rect x="10" y="18" width="100" height="28" fill="#1F3A68"/><ellipse cx="60" cy="18" rx="50" ry="10" fill="#2B4C86"/>
+        <line x1="42" y1="34" x2="78" y2="34" stroke="#6EC1FF" stroke-width="3" stroke-dasharray="7 5"/>
+        <path d="M4,100 Q19,90 34,100 T64,100 T94,100 T116,99 V118 H4 Z" fill="#29B5E8"/>
+        <path d="M14,108 Q24,103 34,108 T54,108 T74,108 T94,108" stroke="#fff" stroke-width="2" fill="none" opacity="0.8"/>
+      </g>
+    </symbol>
+
+    <path id="star" d="M0,-12 L2.9,-4 L11.4,-3.7 L4.8,1.6 L7.1,9.7 L0,4.9 L-7.1,9.7 L-4.8,1.6 L-11.4,-3.7 L-2.9,-4 Z"/>
+
+    <!-- file card -->
+    <symbol id="file" viewBox="0 0 60 72">
+      <path d="M4,2 H40 L56,18 V70 H4 Z" fill="#fff" stroke="#222" stroke-width="2.5"/>
+      <path d="M40,2 V18 H56" fill="none" stroke="#222" stroke-width="2.5"/>
+      <line x1="12" y1="30" x2="48" y2="30" stroke="#999" stroke-width="2"/>
+      <line x1="12" y1="38" x2="48" y2="38" stroke="#999" stroke-width="2"/>
+    </symbol>
+  </defs>
+
+  <rect width="2000" height="900" fill="#fff"/>
+
+  <!-- Title -->
+  <text x="1000" y="70" text-anchor="middle" class="title">Global Sales Analytics Pipeline</text>
+  <text x="1000" y="112" text-anchor="middle" class="small" style="font-size:20px">Runs on demand with one command: <tspan class="mono" style="font-size:19px;fill:#111">python run_pipeline.py</tspan></text>
+  <g transform="translate(0,-230)">
+
+  <!-- ================= SOURCES ================= -->
+  <rect x="60" y="470" width="270" height="330" class="box"/>
+  <text x="195" y="455" text-anchor="middle" class="name">Sales files</text>
+  <!-- India -->
+  <use href="#file" x="85" y="490" width="50" height="60"/>
+  <rect x="85" y="530" width="50" height="16" fill="#1D6F42"/><text x="110" y="543" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#fff">CSV</text>
+  <text x="155" y="515" class="name" style="font-size:24px">India</text>
+  <text x="155" y="540" class="small">3 CSV files · INR</text>
+  <!-- USA -->
+  <use href="#file" x="85" y="590" width="50" height="60"/>
+  <rect x="85" y="630" width="50" height="16" fill="#2C6CB0"/><text x="110" y="643" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#fff">PARQUET</text>
+  <text x="155" y="615" class="name" style="font-size:24px">USA</text>
+  <text x="155" y="640" class="small">Parquet · USD</text>
+  <!-- UK -->
+  <use href="#file" x="85" y="690" width="50" height="60"/>
+  <rect x="85" y="730" width="50" height="16" fill="#1D6F42"/><text x="110" y="743" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#fff">CSV</text>
+  <text x="155" y="715" class="name" style="font-size:24px">UK</text>
+  <text x="155" y="740" class="small">CSV · GBP</text>
+
+  <!-- Reference data -->
+  <rect x="60" y="860" width="270" height="120" class="box"/>
+  <g transform="translate(82,888)">
+    <rect width="54" height="54" fill="#fff" stroke="#222" stroke-width="2.5" rx="3"/>
+    <rect width="54" height="14" fill="#F2A93B" stroke="#222" stroke-width="2.5" rx="3"/>
+    <line x1="18" y1="14" x2="18" y2="54" stroke="#222" stroke-width="2"/>
+    <line x1="36" y1="14" x2="36" y2="54" stroke="#222" stroke-width="2"/>
+    <line x1="0" y1="27" x2="54" y2="27" stroke="#222" stroke-width="2"/>
+    <line x1="0" y1="40" x2="54" y2="40" stroke="#222" stroke-width="2"/>
+  </g>
+  <text x="155" y="912" class="name" style="font-size:22px">Reference</text>
+  <text x="155" y="937" class="small">FX rates (USD)</text>
+  <text x="155" y="958" class="small">category map</text>
+  <text x="195" y="1030" text-anchor="middle" class="section">Data Sources</text>
+
+  <!-- ================= S3 ================= -->
+  <rect x="420" y="520" width="190" height="250" class="box"/>
+  <rect x="445" y="545" width="140" height="140" rx="4" fill="url(#s3green)"/>
+  <g transform="translate(445,545)" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round">
+    <ellipse cx="70" cy="42" rx="44" ry="12"/>
+    <path d="M26,42 L36,108 Q70,122 104,108 L114,42"/>
+    <line x1="70" y1="64" x2="108" y2="84" stroke-width="3.5"/>
+    <circle cx="70" cy="64" r="5" fill="#fff"/>
+  </g>
+  <text x="515" y="735" text-anchor="middle" class="name">S3 bucket</text>
+  <text x="515" y="505" text-anchor="middle" class="section">Data Storage</text>
+
+  <!-- ================= WAREHOUSE FRAME ================= -->
+  <rect x="650" y="520" width="1040" height="470" class="frame"/>
+  <rect x="1150" y="438" width="180" height="165" class="box"/>
+  <g transform="translate(1240,512) scale(0.82)" stroke="#29B5E8" stroke-width="13" stroke-linecap="round" fill="none">
+    <g id="arm"><line x1="0" y1="-14" x2="0" y2="-62"/><polyline points="-17,-50 0,-36 17,-50"/></g>
+    <use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+    <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+    <rect x="-9" y="-9" width="18" height="18" transform="rotate(45)" stroke-width="6"/>
+  </g>
+  <text x="1240" y="597" text-anchor="middle" class="small" style="font-weight:600">Snowflake</text>
+  <text x="1135" y="505" text-anchor="end" class="section">Data Warehouse</text>
+
+  <!-- Layer: Landing -->
+  <rect x="680" y="630" width="170" height="250" class="box"/>
+  <use href="#db" x="705" y="645" width="120" height="120"/>
+  <text x="765" y="805" text-anchor="middle" class="name">Landing</text>
+  <text x="765" y="830" text-anchor="middle" class="mono">STAGING</text>
+  <text x="765" y="858" text-anchor="middle" class="small" style="font-size:13px">files loaded as text</text>
+
+  <g transform="translate(42,0)">
+  <!-- Layer: Raw (bronze) -->
+  <rect x="885" y="630" width="170" height="250" class="box"/>
+  <use href="#db" x="910" y="645" width="120" height="120"/>
+  <text x="970" y="805" text-anchor="middle" class="name">Raw</text>
+  <text x="970" y="830" text-anchor="middle" class="mono">RAW</text>
+  <text x="970" y="858" text-anchor="middle" class="small" style="font-size:13px">typed + load audit</text>
+  <g transform="translate(1045,640)">
+    <polygon points="-16,10 -24,48 -12,40 -4,50 2,12" fill="#B5651D"/><polygon points="16,10 24,48 12,40 4,50 -2,12" fill="#A0522D"/>
+    <circle r="27" fill="#B87333" stroke="#7A4A1E" stroke-width="3"/><circle r="18" fill="#CD7F32"/><use href="#star" fill="#5A3412"/>
+  </g>
+
+  </g>
+  <g transform="translate(84,0)">
+  <!-- Layer: Cleaned (silver) -->
+  <rect x="1090" y="630" width="185" height="250" class="box"/>
+  <use href="#db" x="1122" y="645" width="120" height="120"/>
+  <text x="1182" y="805" text-anchor="middle" class="name">Cleaned</text>
+  <text x="1182" y="830" text-anchor="middle" class="mono">TRANSFORMED</text>
+  <text x="1182" y="858" text-anchor="middle" class="small" style="font-size:13px">clean · dedupe · USD</text>
+  <g transform="translate(1265,640)">
+    <polygon points="-16,10 -24,48 -12,40 -4,50 2,12" fill="#2F6FE0"/><polygon points="16,10 24,48 12,40 4,50 -2,12" fill="#2559BF"/>
+    <circle r="27" fill="#A9B2BC" stroke="#6B7580" stroke-width="3"/><circle r="18" fill="#D9DEE3"/><use href="#star" fill="#4A525B"/>
+  </g>
+
+  </g>
+  <!-- Layer: Business ready (gold) -->
+  <rect x="1433" y="630" width="225" height="250" class="box"/>
+  <use href="#db" x="1485" y="645" width="120" height="120"/>
+  <text x="1545" y="805" text-anchor="middle" class="name">Business Ready</text>
+  <text x="1545" y="830" text-anchor="middle" class="mono">CURATED</text>
+  <text x="1545" y="858" text-anchor="middle" class="small" style="font-size:13px">5 business tables</text>
+  <g transform="translate(1648,640)">
+    <polygon points="-16,10 -24,48 -12,40 -4,50 2,12" fill="#D62828"/><polygon points="16,10 24,48 12,40 4,50 -2,12" fill="#B71C1C"/>
+    <circle r="27" fill="#F2B705" stroke="#B8860B" stroke-width="3"/><circle r="18" fill="#FFD54A"/><use href="#star" fill="#7A5A00"/>
+  </g>
+
+  <!-- Processing label -->
+  <rect x="1075" y="935" width="330" height="110" class="box"/>
+  <g transform="translate(1100,958)">
+    <rect width="64" height="64" rx="12" fill="#29B5E8"/>
+    <text x="32" y="45" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;fill:#fff">{ }</text>
+  </g>
+  <text x="1182" y="992" style="font-size:38px;font-weight:700;fill:#1F3A68">Snowpark</text>
+  <text x="1183" y="1020" class="small">Python on Snowflake</text>
+  <text x="1240" y="1080" text-anchor="middle" class="section">Data Processing</text>
+
+  <!-- ================= ANALYTICS ================= -->
+  <rect x="1765" y="560" width="205" height="330" class="box"/>
+  <g transform="translate(1800,585)">
+    <rect x="5" y="70" width="22" height="45" fill="#29B5E8"/><rect x="37" y="52" width="22" height="63" fill="#29B5E8"/>
+    <rect x="69" y="34" width="22" height="81" fill="#29B5E8"/><rect x="101" y="12" width="22" height="103" fill="#29B5E8"/>
+    <polyline points="0,55 40,30 72,38 128,0" stroke="#FF6B4A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="1867" y="740" text-anchor="middle" class="name">Power BI</text>
+  <text x="1867" y="772" text-anchor="middle" class="small" style="font-size:14px">Sales by country</text>
+  <text x="1867" y="794" text-anchor="middle" class="small" style="font-size:14px">Category performance</text>
+  <text x="1867" y="816" text-anchor="middle" class="small" style="font-size:14px">Monthly trend</text>
+  <text x="1867" y="838" text-anchor="middle" class="small" style="font-size:14px">India vs target</text>
+  <text x="1867" y="860" text-anchor="middle" class="small" style="font-size:14px">Top products</text>
+  <text x="1867" y="935" text-anchor="middle" class="section">Analytics</text>
+
+  <!-- ================= ARROWS ================= -->
+  <line x1="330" y1="630" x2="418" y2="630" class="arrow"/>
+  <text x="355" y="618" text-anchor="middle" class="mono" style="font-size:13px">upload</text>
+  <path d="M330,920 H515 V772" class="arrow"/>
+  <line x1="610" y1="745" x2="678" y2="745" class="arrow"/>
+  <text x="630" y="775" text-anchor="middle" class="mono" style="font-size:12px">COPY</text>
+  <text x="630" y="790" text-anchor="middle" class="mono" style="font-size:12px">INTO</text>
+  <line x1="850" y1="745" x2="925" y2="745" class="arrow"/>
+  <line x1="1097" y1="745" x2="1172" y2="745" class="arrow"/>
+  <line x1="1359" y1="745" x2="1431" y2="745" class="arrow"/>
+  <line x1="1658" y1="745" x2="1763" y2="745" class="arrow"/>
+  </g>
+</svg>

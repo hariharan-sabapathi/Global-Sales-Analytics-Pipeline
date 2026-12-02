@@ -1,0 +1,7 @@
+# Python 3.10, 3.11 or 3.12 recommended.
+# Install with:  pip install -r requirements.txt
+snowflake-snowpark-python==1.59.0
+python-dotenv==1.2.4
+requests==2.34.2
+cryptography==50.0.2
+ruff==0.17.6

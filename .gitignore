@@ -1,0 +1,44 @@
+# -----------------------------
+# Environment variables
+# -----------------------------
+.env
+.env.*
+!.env.example
+
+# -----------------------------
+# Snowflake key pair (never commit)
+# -----------------------------
+keys/*
+!keys/.gitkeep
+*.p8
+*.pem
+*.key
+
+# -----------------------------
+# Python
+# -----------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.tmp
+.ruff_cache/
+
+# Python virtual environment
+.venv/
+
+# -----------------------------
+# Power BI temporary files
+# -----------------------------
+~$*
+
+# -----------------------------
+# System files
+# -----------------------------
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
